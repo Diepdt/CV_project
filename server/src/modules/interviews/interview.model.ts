@@ -5,6 +5,7 @@ export interface IInterview extends Document {
   interviewerId: Types.ObjectId;
   scheduledAt: Date;
   locationLink: string; // e.g. Google Meet link or offline address
+  status: 'pending' | 'accepted' | 'rescheduled' | 'rejected' | 'completed';
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -30,6 +31,11 @@ const InterviewSchema = new Schema<IInterview>(
       type: String,
       required: [true, 'Vui lòng cung cấp link họp trực tuyến hoặc địa chỉ phỏng vấn'],
       trim: true,
+    },
+    status: {
+      type: String,
+      enum: ['pending', 'accepted', 'rescheduled', 'rejected', 'completed'],
+      default: 'pending'
     },
     notes: {
       type: String,

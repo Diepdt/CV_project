@@ -5,11 +5,17 @@ export interface IJob extends Document {
   companyId?: Types.ObjectId;
   title: string;
   description: string;
-  requirements: string[];
-  skillsRequired: string[];
+  requiredSkills: string[];
+  preferredSkills?: string[];
+  experienceLevel?: string;
   location: string;
-  salaryMin?: number;
-  salaryMax?: number;
+  salaryRange?: {
+    min?: number;
+    max?: number;
+    currency?: string;
+  };
+  employmentType?: string;
+  status: 'draft' | 'published' | 'closed';
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -35,15 +41,25 @@ const JobSchema = new Schema<IJob>(
       type: String,
       required: [true, 'Vui lòng cung cấp mô tả công việc'],
     },
-    requirements: [{ type: String }],
-    skillsRequired: [{ type: String }],
+    requiredSkills: [{ type: String }],
+    preferredSkills: [{ type: String }],
+    experienceLevel: { type: String, trim: true },
     location: {
       type: String,
       required: [true, 'Vui lòng cung cấp địa điểm làm việc'],
       trim: true,
     },
-    salaryMin: { type: Number },
-    salaryMax: { type: Number },
+    salaryRange: {
+      min: Number,
+      max: Number,
+      currency: { type: String, default: 'VND' },
+    },
+    employmentType: { type: String, trim: true },
+    status: {
+      type: String,
+      enum: ['draft', 'published', 'closed'],
+      default: 'published',
+    },
     isActive: {
       type: Boolean,
       default: true,

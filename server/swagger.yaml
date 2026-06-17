@@ -1,0 +1,55 @@
+openapi: 3.0.0
+info:
+  title: RecruitAI API
+  description: Backend API for CV Recruitment & Matching AI system
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local development server
+paths:
+  /auth/login:
+    post:
+      summary: Login user
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Successful login
+  /jobs:
+    get:
+      summary: Get all published jobs
+      tags:
+        - Jobs
+      responses:
+        '200':
+          description: List of jobs
+  /ai/match-cv-job:
+    post:
+      summary: Match candidate CV with a Job Description
+      tags:
+        - AI Matching
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cvId:
+                  type: string
+                jobId:
+                  type: string
+      responses:
+        '200':
+          description: Matching scores and analysis

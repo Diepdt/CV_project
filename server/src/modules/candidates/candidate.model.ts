@@ -2,8 +2,11 @@ import { Schema, model, Document, Types } from 'mongoose';
 
 export interface ICandidate extends Document {
   userId: Types.ObjectId;
+  fullName?: string;
+  headline?: string;
+  location?: string;
   phone?: string;
-  targetPosition?: string;
+  targetRole?: string;
   education?: Array<{
     school: string;
     degree: string;
@@ -14,6 +17,13 @@ export interface ICandidate extends Document {
   experience?: Array<{
     companyName: string;
     position: string;
+    startDate: Date;
+    endDate?: Date;
+    description?: string;
+  }>;
+  projects?: Array<{
+    projectName: string;
+    role: string;
     startDate: Date;
     endDate?: Date;
     description?: string;
@@ -32,11 +42,23 @@ const CandidateSchema = new Schema<ICandidate>(
       required: true,
       unique: true,
     },
+    fullName: {
+      type: String,
+      trim: true,
+    },
+    headline: {
+      type: String,
+      trim: true,
+    },
+    location: {
+      type: String,
+      trim: true,
+    },
     phone: {
       type: String,
       trim: true,
     },
-    targetPosition: {
+    targetRole: {
       type: String,
       trim: true,
     },
@@ -53,6 +75,15 @@ const CandidateSchema = new Schema<ICandidate>(
       {
         companyName: { type: String, required: true },
         position: { type: String, required: true },
+        startDate: { type: Date, required: true },
+        endDate: { type: Date },
+        description: { type: String },
+      },
+    ],
+    projects: [
+      {
+        projectName: { type: String, required: true },
+        role: { type: String, required: true },
         startDate: { type: Date, required: true },
         endDate: { type: Date },
         description: { type: String },

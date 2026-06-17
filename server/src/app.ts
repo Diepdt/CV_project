@@ -22,6 +22,7 @@ import interviewRoutes from './modules/interviews/interview.routes';
 import skillRoutes from './modules/skills/skill.routes';
 import adminRoutes from './modules/admin/admin.routes';
 import aiRoutes from './modules/ai/ai.routes';
+import matchRoutes from './modules/matches/match.routes';
 
 // Initialize Express App
 const app: Application = express();
@@ -39,6 +40,10 @@ app.use(requestLogger); // Custom request logger
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// Serve static files (like uploaded CVs)
+import path from 'path';
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // 2. Base Health Check Route
 app.get('/api/status', (req: Request, res: Response) => {
@@ -62,6 +67,7 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api/skills', skillRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/matches', matchRoutes);
 
 // 4. Catch-all: Route Not Found Handler (404)
 app.use((req: Request, res: Response, next: NextFunction) => {

@@ -11,4 +11,11 @@ router.use(restrictTo('admin'));
 
 router.get('/stats', AdminController.getStats);
 
+router.get('/users', AdminController.listUsers);
+router.patch('/users/:id/role', AdminController.updateUserRole);
+
+router.patch('/jobs/:id/moderate', AdminController.moderateJob);
+
+router.get('/ai-logs', AdminController.getAILogs);
+
 export default router;

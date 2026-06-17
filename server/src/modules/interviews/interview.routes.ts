@@ -3,7 +3,7 @@ import InterviewController from './interview.controller';
 import protect from '../../common/middlewares/auth.middleware';
 import restrictTo from '../../common/middlewares/role.middleware';
 import validate from '../../common/middlewares/validate.middleware';
-import { scheduleInterviewSchema } from './interview.validation';
+import { scheduleInterviewSchema, updateInterviewStatusSchema } from './interview.validation';
 
 const router = Router();
 
@@ -27,6 +27,13 @@ router.get(
   '/:id',
   restrictTo('candidate', 'recruiter', 'admin'),
   InterviewController.getDetails
+);
+
+router.patch(
+  '/:id/status',
+  restrictTo('candidate', 'recruiter', 'admin'),
+  validate(updateInterviewStatusSchema),
+  InterviewController.updateStatus
 );
 
 export default router;

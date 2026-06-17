@@ -4,7 +4,8 @@ export interface IApplication extends Document {
   jobId: Types.ObjectId;
   candidateId: Types.ObjectId;
   resumeUrl: string;
-  status: 'applied' | 'reviewing' | 'interviewing' | 'accepted' | 'rejected';
+  coverLetter?: string;
+  status: 'pending' | 'reviewed' | 'shortlisted' | 'rejected' | 'interview_scheduled' | 'hired';
   matchScore?: number;
   aiAnalysis?: string;
   createdAt: Date;
@@ -27,10 +28,13 @@ const ApplicationSchema = new Schema<IApplication>(
       type: String,
       required: [true, 'Vui lòng cung cấp link CV ứng tuyển'],
     },
+    coverLetter: {
+      type: String,
+    },
     status: {
       type: String,
-      enum: ['applied', 'reviewing', 'interviewing', 'accepted', 'rejected'],
-      default: 'applied',
+      enum: ['pending', 'reviewed', 'shortlisted', 'rejected', 'interview_scheduled', 'hired'],
+      default: 'pending',
     },
     matchScore: {
       type: Number,

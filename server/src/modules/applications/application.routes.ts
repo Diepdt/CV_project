@@ -24,6 +24,12 @@ router.get(
 );
 
 router.get(
+  '/job/:jobId',
+  restrictTo('recruiter', 'admin'),
+  ApplicationController.getJobApplications
+);
+
+router.get(
   '/:id',
   restrictTo('candidate', 'recruiter', 'admin'),
   ApplicationController.getDetails

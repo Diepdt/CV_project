@@ -3,7 +3,7 @@ import CompanyController from './company.controller';
 import protect from '../../common/middlewares/auth.middleware';
 import restrictTo from '../../common/middlewares/role.middleware';
 import validate from '../../common/middlewares/validate.middleware';
-import { createCompanySchema } from './company.validation';
+import { createCompanySchema, updateCompanySchema } from './company.validation';
 
 const router = Router();
 
@@ -18,6 +18,14 @@ router.post(
   restrictTo('recruiter', 'admin'), 
   validate(createCompanySchema), 
   CompanyController.createCompany
+);
+
+router.patch(
+  '/me',
+  protect,
+  restrictTo('recruiter'),
+  validate(updateCompanySchema),
+  CompanyController.updateMyCompany
 );
 
 export default router;

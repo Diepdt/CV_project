@@ -20,6 +20,11 @@ export class InterviewController {
     const list = await InterviewService.getInterviewsForUser(userId, role);
     return ApiResponse.success(res, list, 200, 'Tải danh sách lịch phỏng vấn thành công');
   });
+
+  public static updateStatus = catchAsync(async (req: Request, res: Response) => {
+    const updated = await InterviewService.updateStatus(req.params.id, req.body);
+    return ApiResponse.success(res, updated, 200, 'Cập nhật trạng thái phỏng vấn thành công');
+  });
 }
 
 export default InterviewController;

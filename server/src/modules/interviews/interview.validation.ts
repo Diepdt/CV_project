@@ -9,3 +9,12 @@ export const scheduleInterviewSchema = z.object({
     notes: z.string().optional(),
   }),
 });
+
+export const updateInterviewStatusSchema = z.object({
+  body: z.object({
+    status: z.enum(['pending', 'accepted', 'rescheduled', 'rejected', 'completed']),
+    scheduledAt: z.string().optional(),
+    locationLink: z.string().optional(),
+    notes: z.string().optional(),
+  }),
+});

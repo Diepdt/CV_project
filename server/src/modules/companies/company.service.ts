@@ -21,6 +21,13 @@ export class CompanyService {
   public static async getAllCompanies(filter = {}): Promise<ICompany[]> {
     return Company.find(filter);
   }
+  public static async updateCompany(id: string, updateData: Partial<ICompany>): Promise<ICompany> {
+    const company = await Company.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+    if (!company) {
+      throw new NotFoundError('Không tìm thấy thông tin công ty');
+    }
+    return company;
+  }
 }
 
 export default CompanyService;

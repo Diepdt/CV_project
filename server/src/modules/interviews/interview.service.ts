@@ -20,6 +20,17 @@ export class InterviewService {
     return interview;
   }
 
+  public static async updateStatus(id: string, updateData: Partial<IInterview>): Promise<IInterview> {
+    const interview = await Interview.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      { new: true, runValidators: true }
+    );
+    if (!interview) throw new NotFoundError('Không tìm thấy lịch phỏng vấn');
+    // Bổ sung gửi thông báo (Notification) nếu cần ở đây
+    return interview;
+  }
+
   public static async getInterviewsForUser(userId: string, role: string): Promise<IInterview[]> {
     if (role === 'recruiter' || role === 'admin') {
       return Interview.find({ interviewerId: userId }).populate('applicationId');
